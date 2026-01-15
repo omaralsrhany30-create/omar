@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شجرة عائلة الهشال</title>
+<style>
+  body { font-family: Arial, sans-serif; direction: rtl; text-align: center; background-color: #fdfdfd; }
+  h1 { margin: 20px; font-size: 32px; }
+  .tree { display: flex; justify-content: center; flex-wrap: wrap; margin-top: 40px; position: relative; }
+  .branch { text-align: center; margin: 10px; position: relative; }
+  .node { display: inline-block; padding: 10px 15px; border: 2px solid #444; border-radius: 8px; margin: 5px; background-color: #e0f7fa; cursor: pointer; transition: transform 0.2s; }
+  .node:hover { transform: scale(1.1); background-color: #b2ebf2; }
+  .children { display: flex; justify-content: center; flex-wrap: wrap; margin-top: 40px; position: relative; }
+  /* خطوط التوصيل */
+  .line { position: absolute; width: 2px; background-color: #444; top: 0; }
+</style>
+</head>
+<body>
+<h1>شجرة عائلة الهشال</h1>
+<div class="tree" id="treeContainer"></div>
+<script>
+// بيانات الشجرة الكاملة
+const familyData = {
+  name: 'عليق', children: [
+    { name: 'وريور', children: [
+      { name: 'صياح', children: [ { name: 'عايد', children: [] }, { name: 'مصايح', children: [] } ] }
+    ]},
+    { name: 'هزيم', children: [] },
+    { name: 'سرسرك', children: [] },
+    { name: 'فنطول', children: [] },
+    { name: 'وروير', children: [] }
+  ]
+};function createNode(person) { const node = document.createElement('div'); node.className = 'branch'; const label = document.createElement('div'); label.className = 'node'; label.textContent = person.name; node.appendChild(label);
+
+if (person.children && person.children.length > 0) { const childrenContainer = document.createElement('div'); childrenContainer.className = 'children';
+
+person.children.forEach((child, index) => {
+  const childNode = createNode(child);
+  childrenContainer.appendChild(childNode);
+
+  // رسم خط توصيل
+  const line = document.createElement('div');
+  line.className = 'line';
+  line.style.height = '40px';
+  line.style.left = `${50 * index}px`;
+  childrenContainer.appendChild(line);
+});
+
+node.appendChild(childrenContainer);
+
+} return node; }
+
+document.getElementById('treeContainer').appendChild(createNode(familyData)); </script>
+
+</body>
+</html>
